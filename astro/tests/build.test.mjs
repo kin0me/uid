@@ -82,6 +82,8 @@ test('full static build: live contracts, safe text, empty/disabled state and CMS
  for (const tag of photos.match(/<img[^>]*data-deferred-src[^>]*>/g)||[]) assert.ok(!/\ssrc=/.test(tag));
  assert.ok(photos.includes('<noscript>'));
  assert.ok(!/<img[^>]*\ssrc=[^>]*data-photo-lightbox-image/.test(photos));
+ assert.match(photos, /name="robots" content="noindex/);
+ assert.ok(!home.includes('href="/photos/"')); // page masquée, mais conservée
  mode='single';const single=await run(['build','--outDir',path.join(temp,'single')],env);assert.equal(single.code,0,single.output);
  const singleHome=fs.readFileSync(path.join(temp,'single/index.html'),'utf8');
  assert.ok(singleHome.includes('<h3>TEST concert</h3>'));assert.ok(!singleHome.includes('href="#news"'));

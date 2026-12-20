@@ -60,7 +60,8 @@ export const navigation: NavItem[] = [
 		],
 	},
 	{ label: "Agenda", href: "/agenda/" },
-	{ label: "Photos", href: "/photos/" },
+	// Page masquée pour l’instant : décommenter pour la réafficher, et retirer `noindex` dans photos.astro.
+	// { label: "Photos", href: "/photos/" },
 	{ label: "Soutien", href: "/soutien/" },
 	{ label: "Contact", href: "/contact/" },
 ];
@@ -176,9 +177,10 @@ export const contentPages = {
 			title: "Harmonie",
 			kicker: "L'Instrum",
 			text: "Une société née en 1878, aujourd'hui portée par une quarantaine de musiciennes et musiciens de 2e division.",
+			image: "/images/harmonie-concert.jpg",
 		},
 		block: "harmonie",
-		image: "/images/Photo_ensemble.jpg",
+		image: "/images/harmonie-concert.jpg",
 	},
 	direction: {
 		title: "Direction",

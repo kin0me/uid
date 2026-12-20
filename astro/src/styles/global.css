@@ -216,6 +216,16 @@ html.has-custom-cursor .photo-lightbox * {
 	object-fit: contain;
 }
 
+/* Same artwork and canvas in both files, so switching theme never moves the logo. */
+.brand-mark__light,
+[data-theme="light"] .brand-mark__dark {
+	display: none;
+}
+
+[data-theme="light"] .brand-mark__light {
+	display: block;
+}
+
 .desktop-nav {
 	display: flex;
 	flex: 1;
@@ -1400,10 +1410,6 @@ main:focus { outline: none; }
 .menu-panel__group > a[aria-current="page"], .menu-panel__subnav a[aria-current="page"] { color: var(--lemon); }
 .menu-panel__subnav a { min-height: 44px; display: inline-flex; align-items: center; }
 .site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
-@media (min-width: 901px) {
-	[data-theme="light"] .brand-mark { background: #202623; border-radius: var(--radius); padding: 8px; }
-}
-
 @media (max-width: 900px) {
 	/* Keep the sticky header tied to the viewport while the menu locks page scrolling. */
 	body { overflow-x: clip; }
@@ -1556,8 +1562,6 @@ main:focus { outline: none; }
 	.event-card__content { grid-template-columns: 1fr; padding: 0; }
 	.event-card .text-link { grid-column: 1; grid-row: auto; }
 	.content-flow, .content-flow--reverse { gap: 32px; padding-bottom: 64px; }
-	.brand-mark { background: var(--night); border-radius: var(--radius); padding: 8px; }
-	[data-theme="light"] .brand-mark { background: #202623; }
 	.brand-mark img { width: 64px; height: auto; }
 	.site-header { position: sticky; top: 0; }
 }
